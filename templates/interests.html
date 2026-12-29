@@ -1,0 +1,361 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Interests | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .interests-container {
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    .page-heading {
+        text-align: center;
+        color: #65152b;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 35px;
+    }
+
+    .interest-section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        border-top: 4px solid #c99a45;
+    }
+
+    .section-heading {
+        color: #65152b;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .interest-card {
+        border: 1px solid #eee;
+        padding: 18px;
+        border-radius: 9px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        background: #fffdf9;
+    }
+
+    .interest-info h3 {
+        color: #65152b;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .interest-info p {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .pending {
+        background: #fff0c2;
+        color: #765300;
+    }
+
+    .accepted {
+        background: #d9f5df;
+        color: #17652b;
+    }
+
+    .rejected {
+        background: #ffe0e0;
+        color: #a00000;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        padding: 10px 17px;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .accept-btn {
+        background: #258443;
+    }
+
+    .reject-btn {
+        background: #b52b3e;
+    }
+
+    .action-btn:hover {
+        opacity: 0.85;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: #888;
+        padding: 25px;
+        background: #fffaf2;
+        border-radius: 8px;
+    }
+
+    .status-text {
+        margin-top: 8px;
+    }
+
+    @media(max-width: 600px) {
+        .interest-section {
+            padding: 17px;
+        }
+
+        .interest-card {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .action-buttons {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="interests-container">
+
+    <h1 class="page-heading">
+        💌 My Interests
+    </h1>
+
+    <p class="page-subtitle">
+        ANILBABA MATRIMONY
+    </p>
+
+
+    <!-- RECEIVED INTERESTS -->
+
+    <section class="interest-section">
+
+        <h2 class="section-heading">
+            ❤️ Received Interests
+        </h2>
+
+        {% if received %}
+
+            {% for interest in received %}
+
+                <div class="interest-card">
+
+                    <div class="interest-info">
+
+                        <h3>
+                            {{ interest.full_name }}
+                        </h3>
+
+                        <p>
+                            Someone has expressed interest in your profile.
+                        </p>
+
+                        <div class="status-text">
+
+                            <span class="status
+                                {% if interest.status == 'Pending' %}
+                                    pending
+                                {% elif interest.status == 'Accepted' %}
+                                    accepted
+                                {% else %}
+                                    rejected
+                                {% endif %}">
+
+                                {{ interest.status }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if interest.status == 'Pending' %}
+
+                        <div class="action-buttons">
+
+                            <!-- ACCEPT -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'interest_response',
+                                    interest_id=interest.id
+                                ) }}"
+                            >
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="Accepted">
+
+                                <button
+                                    type="submit"
+                                    class="action-btn accept-btn"
+                                >
+                                    ✓ Accept
+                                </button>
+
+                            </form>
+
+
+                            <!-- REJECT -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'interest_response',
+                                    interest_id=interest.id
+                                ) }}"
+                            >
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="Rejected">
+
+                                <button
+                                    type="submit"
+                                    class="action-btn reject-btn"
+                                >
+                                    ✕ Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                No interests received yet.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- SENT INTERESTS -->
+
+    <section class="interest-section">
+
+        <h2 class="section-heading">
+            💌 Sent Interests
+        </h2>
+
+        {% if sent %}
+
+            {% for interest in sent %}
+
+                <div class="interest-card">
+
+                    <div class="interest-info">
+
+                        <h3>
+                            {{ interest.full_name }}
+                        </h3>
+
+                        <p>
+                            You have expressed interest in this profile.
+                        </p>
+
+                        <div class="status-text">
+
+                            <span class="status
+                                {% if interest.status == 'Pending' %}
+                                    pending
+                                {% elif interest.status == 'Accepted' %}
+                                    accepted
+                                {% else %}
+                                    rejected
+                                {% endif %}">
+
+                                {{ interest.status }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                You have not sent any interests yet.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BACK BUTTON -->
+
+    <div style="text-align:center; margin-top:25px;">
+
+        <a href="{{ url_for('profiles') }}"
+           style="
+              display:inline-block;
+              background:#65152b;
+              color:white;
+              padding:13px 25px;
+              border-radius:7px;
+              text-decoration:none;
+              font-weight:bold;
+           ">
+
+            🔍 Find More Matches
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

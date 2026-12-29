@@ -1,0 +1,295 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #65152b, #a43a55);
+        color: white;
+        padding: 40px 25px;
+        border-radius: 14px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        color: #f5d58b;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-header p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .dashboard-title {
+        color: #65152b;
+        text-align: center;
+        margin: 30px 0 20px;
+        font-size: 26px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px 20px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        border-bottom: 4px solid #c99a45;
+        transition: 0.3s;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-card h3 {
+        color: #65152b;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-card p {
+        color: #777;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-btn {
+        display: inline-block;
+        background: #65152b;
+        color: white;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .dashboard-btn:hover {
+        background: #a43a55;
+    }
+
+    .welcome-note {
+        background: #fff1d7;
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 30px;
+        text-align: center;
+        line-height: 1.8;
+        color: #65421f;
+    }
+
+    .admin-panel {
+        background: #f9e4e8;
+        border: 1px solid #d9a4b0;
+        padding: 22px;
+        margin-top: 25px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .admin-panel h3 {
+        color: #65152b;
+        margin-bottom: 12px;
+    }
+
+    @media(max-width: 550px) {
+        .dashboard-header h1 {
+            font-size: 24px;
+        }
+
+        .dashboard-title {
+            font-size: 22px;
+        }
+    }
+</style>
+
+
+<!-- WELCOME SECTION -->
+
+<section class="dashboard-header">
+
+    <h1>
+        ❤️ Welcome, {{ name }}!
+    </h1>
+
+    <p>
+        Welcome to your ANILBABA MATRIMONY dashboard.
+    </p>
+
+    <p>
+        Manage your profile and explore approved adult profiles.
+    </p>
+
+</section>
+
+
+<!-- DASHBOARD TITLE -->
+
+<h2 class="dashboard-title">
+    Your Dashboard
+</h2>
+
+
+<!-- DASHBOARD CARDS -->
+
+<section class="dashboard-grid">
+
+
+    <!-- MY PROFILE -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+            👤
+        </div>
+
+        <h3>My Profile</h3>
+
+        <p>
+            Create or update your personal
+            matrimonial profile.
+        </p>
+
+        <a href="{{ url_for('profile') }}"
+           class="dashboard-btn">
+            MANAGE PROFILE
+        </a>
+
+    </div>
+
+
+    <!-- FIND MATCHES -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+            🔍
+        </div>
+
+        <h3>Find Matches</h3>
+
+        <p>
+            Browse approved profiles and
+            explore compatible matches.
+        </p>
+
+        <a href="{{ url_for('profiles') }}"
+           class="dashboard-btn">
+            FIND MATCHES
+        </a>
+
+    </div>
+
+
+    <!-- INTERESTS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+            💌
+        </div>
+
+        <h3>My Interests</h3>
+
+        <p>
+            Check received interests and
+            view the interests you sent.
+        </p>
+
+        <a href="{{ url_for('interests') }}"
+           class="dashboard-btn">
+            VIEW INTERESTS
+        </a>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">
+            🚪
+        </div>
+
+        <h3>Logout</h3>
+
+        <p>
+            Securely end your current
+            ANILBABA MATRIMONY session.
+        </p>
+
+        <a href="{{ url_for('logout') }}"
+           class="dashboard-btn">
+            LOGOUT
+        </a>
+
+    </div>
+
+
+</section>
+
+
+<!-- ADMIN SECTION -->
+
+{% if session.get('role') == 'admin' %}
+
+<section class="admin-panel">
+
+    <h3>⚙️ Administrator Access</h3>
+
+    <p>
+        Review member profiles and manage
+        profile approval.
+    </p>
+
+    <br>
+
+    <a href="{{ url_for('admin') }}"
+       class="dashboard-btn">
+        OPEN ADMIN PANEL
+    </a>
+
+</section>
+
+{% endif %}
+
+
+<!-- WELCOME NOTE -->
+
+<section class="welcome-note">
+
+    <h3>❤️ ANILBABA MATRIMONY</h3>
+
+    <p>
+        Find the right match. Build a beautiful future.
+    </p>
+
+    <p>
+        Your privacy and respectful interactions matter.
+        Only approved adult profiles are shown.
+    </p>
+
+</section>
+
+{% endblock %}

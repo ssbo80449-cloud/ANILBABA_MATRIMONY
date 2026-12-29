@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(
+            135deg,
+            #65152b,
+            #9b3450,
+            #4a1020
+        );
+        color: white;
+        text-align: center;
+        padding: 85px 25px;
+        border-radius: 15px;
+        margin-bottom: 35px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        color: #f5d58b;
+        margin-bottom: 18px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .hero-buttons {
+        margin-top: 30px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 13px 25px;
+        margin: 8px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-gold {
+        background: #f5d58b;
+        color: #65152b;
+    }
+
+    .btn-white {
+        background: white;
+        color: #65152b;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        opacity: 0.9;
+    }
+
+    .section-title {
+        text-align: center;
+        color: #65152b;
+        font-size: 29px;
+        margin: 40px 0 25px;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+        gap: 20px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 28px 20px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        border-bottom: 4px solid #c99a45;
+    }
+
+    .feature-card .icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+        color: #65152b;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .about {
+        background: #fff1d7;
+        padding: 35px;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 40px;
+        line-height: 1.8;
+    }
+
+    .about h2 {
+        color: #65152b;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 600px) {
+        .hero {
+            padding: 55px 15px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+        }
+
+        .hero h2 {
+            font-size: 19px;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+    }
+</style>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>❤️ ANILBABA MATRIMONY</h1>
+
+    <h2>Find the Right Match</h2>
+
+    <p>
+        Welcome to ANILBABA MATRIMONY.
+        Discover a respectful and secure way to explore
+        compatible matches and build meaningful connections.
+    </p>
+
+    <div class="hero-buttons">
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('profiles') }}"
+               class="btn btn-gold">
+                Find Matches
+            </a>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-white">
+                My Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('register') }}"
+               class="btn btn-gold">
+                Create Account
+            </a>
+
+            <a href="{{ url_for('login') }}"
+               class="btn btn-white">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<h2 class="section-title">
+    Why Choose ANILBABA MATRIMONY?
+</h2>
+
+<section class="features">
+
+    <div class="feature-card">
+
+        <div class="icon">🔍</div>
+
+        <h3>Find Matches</h3>
+
+        <p>
+            Explore approved adult profiles
+            and discover compatible matches.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="icon">🛡️</div>
+
+        <h3>Profile Approval</h3>
+
+        <p>
+            Profiles are reviewed by an administrator
+            before appearing in search results.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="icon">💌</div>
+
+        <h3>Send Interests</h3>
+
+        <p>
+            Express your interest and respond
+            when another member contacts you.
+        </p>
+
+    </div>
+
+
+    <div class="feature-card">
+
+        <div class="icon">🔒</div>
+
+        <h3>Privacy Focused</h3>
+
+        <p>
+            Account passwords are securely hashed.
+            Keep personal contact details private.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about">
+
+    <h2>About ANILBABA MATRIMONY</h2>
+
+    <p>
+        ANILBABA MATRIMONY is a matchmaking platform
+        designed for adults aged 18 and above.
+        Members can create profiles, explore approved
+        profiles and express interest respectfully.
+    </p>
+
+    <br>
+
+    {% if not session.get('user_id') %}
+
+        <a href="{{ url_for('register') }}"
+           class="btn btn-gold">
+            Join ANILBABA MATRIMONY
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

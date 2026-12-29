@@ -1,0 +1,352 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Matches | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .page-heading {
+        text-align: center;
+        color: #65152b;
+        margin: 25px 0;
+    }
+
+    .page-heading h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .page-heading p {
+        color: #777;
+    }
+
+    .search-box {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+
+    .search-box h3 {
+        color: #65152b;
+        margin-bottom: 18px;
+    }
+
+    .search-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .search-form input,
+    .search-form select {
+        flex: 1;
+        min-width: 160px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .search-btn {
+        background: #65152b;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .search-btn:hover {
+        background: #922442;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+        gap: 22px;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.09);
+        border-bottom: 4px solid #c99a45;
+        transition: 0.3s;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .profile-header {
+        background: linear-gradient(
+            135deg,
+            #65152b,
+            #9b3450
+        );
+        color: white;
+        padding: 22px;
+        text-align: center;
+    }
+
+    .profile-avatar {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #f5d58b;
+        color: #65152b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin: auto auto 12px;
+    }
+
+    .profile-header h3 {
+        color: #f5d58b;
+        margin-bottom: 5px;
+    }
+
+    .profile-body {
+        padding: 20px;
+    }
+
+    .profile-info {
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: #555;
+        line-height: 1.5;
+    }
+
+    .profile-info strong {
+        color: #65152b;
+    }
+
+    .interest-btn {
+        width: 100%;
+        padding: 12px;
+        background: #65152b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 12px;
+    }
+
+    .interest-btn:hover {
+        background: #922442;
+    }
+
+    .empty-box {
+        text-align: center;
+        background: white;
+        padding: 45px 20px;
+        border-radius: 12px;
+        color: #777;
+        grid-column: 1 / -1;
+    }
+
+    .empty-box h2 {
+        color: #65152b;
+        margin-bottom: 12px;
+    }
+
+    @media(max-width: 600px) {
+        .page-heading h1 {
+            font-size: 26px;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+
+        .search-form input,
+        .search-form select,
+        .search-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<!-- PAGE HEADING -->
+
+<div class="page-heading">
+
+    <h1>❤️ Find Your Match</h1>
+
+    <p>
+        Explore approved adult profiles on ANILBABA MATRIMONY.
+    </p>
+
+</div>
+
+
+<!-- SEARCH SECTION -->
+
+<div class="search-box">
+
+    <h3>🔍 Search Profiles</h3>
+
+    <form method="GET"
+          action="{{ url_for('profiles') }}"
+          class="search-form">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter city"
+            value="{{ request.args.get('city', '') }}"
+        >
+
+        <select name="gender">
+
+            <option value="">All genders</option>
+
+            <option value="Male"
+                {% if request.args.get('gender') == 'Male' %}
+                    selected
+                {% endif %}>
+                Male
+            </option>
+
+            <option value="Female"
+                {% if request.args.get('gender') == 'Female' %}
+                    selected
+                {% endif %}>
+                Female
+            </option>
+
+            <option value="Other"
+                {% if request.args.get('gender') == 'Other' %}
+                    selected
+                {% endif %}>
+                Other
+            </option>
+
+        </select>
+
+        <button type="submit" class="search-btn">
+            SEARCH
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- PROFILE LIST -->
+
+<div class="profile-grid">
+
+    {% if profiles %}
+
+        {% for profile in profiles %}
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar">
+                        {{ profile.full_name[0] | upper }}
+                    </div>
+
+                    <h3>
+                        {{ profile.full_name }}
+                    </h3>
+
+                    <p>
+                        {{ profile.age }} years old
+                    </p>
+
+                </div>
+
+
+                <div class="profile-body">
+
+                    <div class="profile-info">
+                        <strong>Gender:</strong>
+                        {{ profile.gender }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>City:</strong>
+                        {{ profile.city or 'Not provided' }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Education:</strong>
+                        {{ profile.education or 'Not provided' }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Occupation:</strong>
+                        {{ profile.occupation or 'Not provided' }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Marital Status:</strong>
+                        {{ profile.marital_status or 'Not provided' }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>About:</strong>
+                        {{ profile.about_me or 'No description available.' }}
+                    </div>
+
+
+                    <!-- SEND INTEREST -->
+
+                    <form method="POST"
+                          action="{{ url_for('send_interest',
+                          receiver_id=profile.user_id) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button type="submit"
+                                class="interest-btn">
+                            💌 SEND INTEREST
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-box">
+
+            <h2>No Profiles Found</h2>
+
+            <p>
+                There are currently no approved profiles
+                matching your search.
+            </p>
+
+            <p style="margin-top:12px;">
+                Please try another city or search option.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

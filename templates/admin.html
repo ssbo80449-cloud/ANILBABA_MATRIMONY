@@ -1,0 +1,385 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-heading {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .admin-heading h1 {
+        color: #65152b;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .admin-heading p {
+        color: #777;
+    }
+
+    .admin-summary {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(180px, 1fr)
+        );
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        border-left: 5px solid #c99a45;
+    }
+
+    .summary-card h2 {
+        color: #65152b;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .summary-card p {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .admin-table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        overflow-x: auto;
+    }
+
+    .admin-table-container h2 {
+        color: #65152b;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    th {
+        background: #65152b;
+        color: #f5d58b;
+        padding: 14px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    td {
+        padding: 13px;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        color: #444;
+    }
+
+    tr:hover {
+        background: #fffaf2;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .approved {
+        background: #d9f5df;
+        color: #17652b;
+    }
+
+    .pending {
+        background: #fff0c2;
+        color: #765300;
+    }
+
+    .rejected {
+        background: #ffe0e0;
+        color: #a00000;
+    }
+
+    .action-form {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .approve-btn {
+        background: #218838;
+    }
+
+    .reject-btn {
+        background: #c0392b;
+    }
+
+    .action-btn:hover {
+        opacity: 0.8;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 35px;
+        color: #777;
+    }
+
+    .admin-note {
+        background: #fff1d7;
+        padding: 15px;
+        border-radius: 8px;
+        color: #65152b;
+        margin-bottom: 22px;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+        .admin-heading h1 {
+            font-size: 25px;
+        }
+
+        .admin-table-container {
+            padding: 12px;
+        }
+    }
+</style>
+
+
+<!-- ADMIN HEADING -->
+
+<div class="admin-heading">
+
+    <h1>👑 ADMIN DASHBOARD</h1>
+
+    <p>
+        Welcome to ANILBABA MATRIMONY Administration
+    </p>
+
+</div>
+
+
+<!-- ADMIN INFORMATION -->
+
+<div class="admin-note">
+
+    <strong>Administrator Panel</strong>
+
+    <p>
+        Review submitted adult profiles before making
+        them visible to other members. Check that
+        profiles follow the platform's privacy and
+        community rules.
+    </p>
+
+</div>
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="admin-summary">
+
+    <div class="summary-card">
+
+        <h2>{{ profiles|length }}</h2>
+
+        <p>Total Submitted Profiles</p>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <h2>
+            {{ profiles|selectattr('is_approved')|list|length }}
+        </h2>
+
+        <p>Approved Profiles</p>
+
+    </div>
+
+
+    <div class="summary-card">
+
+        <h2>
+            {{ profiles|rejectattr('is_approved')|list|length }}
+        </h2>
+
+        <p>Pending Profiles</p>
+
+    </div>
+
+</div>
+
+
+<!-- PROFILE MANAGEMENT TABLE -->
+
+<div class="admin-table-container">
+
+    <h2>📋 Profile Management</h2>
+
+    {% if profiles %}
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>City</th>
+                <th>Education</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for profile in profiles %}
+
+            <tr>
+
+                <td>
+                    {{ profile.id }}
+                </td>
+
+                <td>
+                    {{ profile.full_name }}
+                </td>
+
+                <td>
+                    {{ profile.email }}
+                </td>
+
+                <td>
+                    {{ profile.age }}
+                </td>
+
+                <td>
+                    {{ profile.gender }}
+                </td>
+
+                <td>
+                    {{ profile.city or 'N/A' }}
+                </td>
+
+                <td>
+                    {{ profile.education or 'N/A' }}
+                </td>
+
+
+                <!-- STATUS -->
+
+                <td>
+
+                    {% if profile.is_approved %}
+
+                        <span class="status approved">
+                            APPROVED
+                        </span>
+
+                    {% else %}
+
+                        <span class="status pending">
+                            PENDING
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <td>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'approve_profile',
+                            profile_id=profile.id
+                        ) }}"
+                        class="action-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="approve"
+                            class="action-btn approve-btn"
+                        >
+                            ✓ Approve
+                        </button>
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="reject"
+                            class="action-btn reject-btn"
+                        >
+                            ✕ Reject
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <h3>No Profiles Available</h3>
+
+            <p>
+                No members have submitted profiles yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

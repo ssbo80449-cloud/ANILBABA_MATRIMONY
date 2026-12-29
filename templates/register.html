@@ -1,0 +1,242 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | ANILBABA MATRIMONY{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-container {
+        max-width: 520px;
+        margin: 35px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        border-top: 5px solid #c99a45;
+    }
+
+    .register-title {
+        text-align: center;
+        color: #65152b;
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 25px;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        color: #65152b;
+        margin-bottom: 8px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .form-group input:focus {
+        border-color: #c99a45;
+        box-shadow: 0 0 4px rgba(201,154,69,0.3);
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 14px;
+        background: #65152b;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .register-btn:hover {
+        background: #922442;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 22px;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .login-link a {
+        color: #8a243e;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .terms {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        font-size: 13px;
+        color: #555;
+        margin-top: 15px;
+        line-height: 1.5;
+    }
+
+    .terms input {
+        margin-top: 3px;
+    }
+
+    @media(max-width: 550px) {
+        .register-container {
+            padding: 25px 18px;
+        }
+
+        .register-title {
+            font-size: 24px;
+        }
+    }
+</style>
+
+
+<div class="register-container">
+
+    <h1 class="register-title">
+        ❤️ Create Your Account
+    </h1>
+
+    <p class="register-subtitle">
+        Welcome to ANILBABA MATRIMONY
+    </p>
+
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label for="full_name">
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+                autocomplete="name"
+            >
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                maxlength="150"
+                required
+                autocomplete="email"
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+                autocomplete="new-password"
+            >
+
+            <small style="color:#777;">
+                Password must contain at least 8 characters.
+            </small>
+
+        </div>
+
+
+        <!-- TERMS -->
+
+        <label class="terms">
+
+            <input
+                type="checkbox"
+                name="terms"
+                value="accepted"
+                required
+            >
+
+            <span>
+                I confirm that I am 18 years or older,
+                and I agree to the website's terms and
+                privacy policy.
+            </span>
+
+        </label>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <button type="submit" class="register-btn">
+            CREATE ACCOUNT
+        </button>
+
+    </form>
+
+
+    <!-- LOGIN LINK -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="{{ url_for('login') }}">
+            Login Here
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

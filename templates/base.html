@@ -1,0 +1,230 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ANILBABA MATRIMONY{% endblock %}</title>
+
+    <meta name="description"
+          content="ANILBABA MATRIMONY - Find the right match. Build a beautiful future.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf2;
+            color: #333;
+        }
+
+        header {
+            background: #65152b;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #f5d58b;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f5d58b;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 30px auto;
+            min-height: 65vh;
+        }
+
+        .flash-container {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            background: #d9f5df;
+            color: #17652b;
+        }
+
+        .danger {
+            background: #ffe0e0;
+            color: #a00000;
+        }
+
+        .warning {
+            background: #fff0c2;
+            color: #765300;
+        }
+
+        .info {
+            background: #dceeff;
+            color: #174a75;
+        }
+
+        footer {
+            background: #35101c;
+            color: #f5d58b;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <a href="{{ url_for('index') }}" class="logo">
+            ❤️ ANILBABA MATRIMONY
+        </a>
+
+        <nav>
+
+            <a href="{{ url_for('index') }}">Home</a>
+
+            {% if session.get('user_id') %}
+
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+                <a href="{{ url_for('profile') }}">My Profile</a>
+
+                <a href="{{ url_for('profiles') }}">Find Matches</a>
+
+                <a href="{{ url_for('interests') }}">Interests</a>
+
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('admin') }}">Admin Panel</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}">Logout</a>
+
+            {% else %}
+
+                <a href="{{ url_for('register') }}">Register</a>
+
+                <a href="{{ url_for('login') }}">Login</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- FLASH MESSAGES -->
+        <div class="flash-container">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+        </div>
+
+
+        <!-- CHILD PAGE CONTENT -->
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            ❤️ ANILBABA MATRIMONY
+        </p>
+
+        <p>
+            Find the right match. Build a beautiful future.
+        </p>
+
+        <p>
+            © 2026 ANILBABA MATRIMONY. All Rights Reserved.
+        </p>
+
+        <p>
+            Adult profiles only (18+).
+        </p>
+
+    </footer>
+
+</body>
+</html>

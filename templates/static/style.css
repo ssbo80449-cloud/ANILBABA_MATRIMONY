@@ -1,0 +1,420 @@
+
+/* =====================================
+   ANILBABA MATRIMONY
+   MAIN WEBSITE STYLESHEET
+===================================== */
+
+/* GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fffaf2;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/* COLOUR VARIABLES */
+
+:root {
+    --maroon: #65152b;
+    --dark-maroon: #35101c;
+    --light-maroon: #922442;
+    --gold: #c99a45;
+    --light-gold: #f5d58b;
+    --cream: #fffaf2;
+    --white: #ffffff;
+    --grey: #777777;
+    --border: #e5d9c8;
+}
+
+
+/* HEADER */
+
+header {
+    background: var(--maroon);
+    color: var(--white);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+    color: var(--light-gold);
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--light-gold);
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    min-height: 65vh;
+    margin: 30px auto;
+}
+
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h1, h2 {
+    color: var(--maroon);
+}
+
+
+/* BUTTONS */
+
+button,
+.btn {
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--maroon);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--light-maroon);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--dark-maroon);
+}
+
+.btn-gold:hover {
+    background: var(--light-gold);
+}
+
+
+/* FORM ELEMENTS */
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 5px rgba(201,154,69,0.25);
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+
+/* CARDS */
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-bottom: 4px solid var(--gold);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+
+/* GRID LAYOUT */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 22px;
+}
+
+
+/* PROFILE CARDS */
+
+.profile-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-bottom: 4px solid var(--gold);
+}
+
+.profile-card h3 {
+    color: var(--maroon);
+}
+
+.profile-card p {
+    color: var(--grey);
+    margin: 8px 0;
+}
+
+
+/* FORM CONTAINER */
+
+.form-container {
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--maroon);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+
+/* FLASH MESSAGES */
+
+.flash {
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.success {
+    background: #d9f5df;
+    color: #17652b;
+}
+
+.danger {
+    background: #ffe0e0;
+    color: #a00000;
+}
+
+.warning {
+    background: #fff0c2;
+    color: #765300;
+}
+
+.info {
+    background: #dceeff;
+    color: #174a75;
+}
+
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--maroon);
+    color: var(--light-gold);
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover {
+    background: #fff5e6;
+}
+
+
+/* STATUS LABELS */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.approved {
+    background: #d9f5df;
+    color: #17652b;
+}
+
+.pending {
+    background: #fff0c2;
+    color: #765300;
+}
+
+.rejected {
+    background: #ffe0e0;
+    color: #a00000;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: var(--dark-maroon);
+    color: var(--light-gold);
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 10px;
+    color: var(--grey);
+}
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .form-container {
+        padding: 22px 16px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+}
